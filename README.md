@@ -1,44 +1,91 @@
-# PDA Foundations — From First Principles
+<div align="center">
 
-> *"I observe. I feel. I dissect. I design. I build. I polish. I understand."*
+# pda-foundations
 
-Repositório-laboratório documentando a reconstrução deliberada de fundamentos em **Engenharia de Software & Confiabilidade (Programmer)**, **Arquitetura de Sistemas, IHC & Game Design (Designer)** e **Matemática Visual, Tech Art & Expressão (Artist)**.
+**First-Principles Engineering, Systems Design, Computer Vision & Technical Art Labs**
+*Laboratório prático de engenharia de software, arquitetura de sistemas e computação visual construído pela raiz (Trifecta PDA).*
 
-Cada módulo implementa conceitos pela raiz — sem muletas de bibliotecas opacas ou geração passiva — validados por **tipagem estrita**, **Property-Based Testing** e **Post-Mortems empíricos**.
+[![TypeScript Strict](https://img.shields.io/badge/TypeScript-7.1%20Strict%20(Zero%20any)-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](./01-math-and-ts/tsconfig.json)
+[![Runtime Bun](https://img.shields.io/badge/Runtime-Bun%201.5-000000?style=for-the-badge&logo=bun&logoColor=white)](./01-math-and-ts/package.json)
+[![Property Testing](https://img.shields.io/badge/Testing-Vitest%205%20%C2%B7%20fast--check%205-6E9F18?style=for-the-badge&logo=vitest&logoColor=white)](./01-math-and-ts/tests/week01.property.test.ts)
+[![Author](https://img.shields.io/badge/Author-RxSaturn-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/RxSaturn)
 
----
 
-## Arquitetura da Trilha (6 Fases)
-
-| Diretório / Fase | Domínio Central | Stack & Verificação | Status |
-| :--- | :--- | :--- | :--- |
-| **`01-math-and-ts/`** | Álgebra Vetorial, Matrizes Afins 2D, Splines de Bézier (De Casteljau + LUT) & SVG Puro | TypeScript Strict, Bun, Vitest, `fast-check` | Em progresso (Dia 1 concluído) |
-| **`02-data-and-crypto/`** | Internals SQL/B-Tree, Codecs Binários, Ed25519 & Arquitetura Hexagonal | PostgreSQL 18, Hono, Zod v4, STRIDE | Planejado |
-| **`03-ux-and-qa/`** | Design Tokens (DTCG), WCAG 2.2 / ARIA APG, Local-First & Confiabilidade | React 19, Base UI, Tailwind v4, Playwright, `axe-core` | Planejado |
-| **`04-vision-and-ai/`** | PDI Determinístico (CIELAB) → Deep Learning Edge & AI Workflows | Python (`uv`), OpenCV, PyTorch, ONNX/WebGPU, Evals | Planejado |
-| **`05-gamedev-and-shaders/`** | Física Benevolente (Sala Branca), MDA & Shaders 2D/2.5D | Godot 4.7+, GDScript Tipado, `.gdshader`, GUT | Planejado |
-| **`docs/`** | Governança Arquitetural (ADRs), Threat Models & Post-Mortems Semanais | Markdown / Mermaid | Ativo |
+</div>
 
 ---
 
-## Protocolo de Execução (30/70)
+## English Executive Summary
 
-1. **Observe & Dissect (30%):** Estudo ativo na literatura canônica (*Effective TypeScript*, *3D Math Primer*, *DDIA*, *Design of Everyday Things*, *Gonzalez & Woods*, *Book of Shaders*).
-2. **Build & Polish (70%):** Implementação limpa do zero guiada por invariantes matemáticas (`fast-check`) antes de abstrações de alto nível.
-3. **Understand (Degrau 7):** Registro de métricas reais de latência, precisão e falhas de hipótese em `docs/post-mortems/`.
+**pda-foundations** is a multi-phase monorepo documenting a complete ground-up reconstruction of core primitives across **Software & Reliability Engineering (Programmer)**, **Systems Architecture, HCI & Game Design (Designer)**, and **Visual Mathematics & Technical Art (Artist)**. Every module is implemented from scratch without opaque abstractions or AI autocomplete, enforced by strict static typing (`noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`), verified via **Property-Based Testing (`fast-check`)**, and closed with empirical post-mortems.
+
+## Estudo Passivo vs. Engenharia PDA
+
+- **Abstrações opacas evitadas:** Em vez de depender de bibliotecas prontas sem compreender o motor interno, cada primitiva matemática, estrutura de índice ou shader nasce escrita do zero.
+- **Provas sobre exemplos:** Substitui testes unitários viciados em casos felizes por baterias generativas com fast-check, testando leis algébricas contra centenas de entradas extremas e casos degenerados.
+- **Tipagem como contrato formal:** Compilação travada no limite máximo do TypeScript estrito, banindo any e mutações acidentais de estado.
+- **Fechamento empírico:** Nenhum ciclo encerra apenas quando o código funciona; exige medição real de latência, memória e registro de falhas de hipótese.
 
 ---
 
-## Como Executar Localmente (`01-math-and-ts`)
+## Arquitetura dos Módulos (6 Fases)
+
+1. **`01-math-and-ts/`** *(Ativo)*: Vetores 2D imutáveis, transformações matriciais afins, splines de Bézier por De Casteljau com comprimento de arco uniforme (LUT) e renderização interativa em SVG puro.
+2. **`02-data-and-crypto/`** *(Planejado)*: Estruturas de armazenamento B-Tree, tuning relacional no PostgreSQL 18, empacotamento binário e assinaturas assimétricas Ed25519 com Hono e Zod v4.
+3. **`03-ux-and-qa/`** *(Planejado)*: Sistemas de tokens W3C no Tailwind v4, componentes acessíveis WCAG 2.2 com Base UI, persistência local SQLite WASM e verificação E2E em Playwright.
+4. **`04-vision-and-ai/`** *(Planejado)*: Processamento clássico determinístico em espaço perceptual comparado a modelos neurais leves exportados para execução WebGPU no navegador.
+5. **`05-gamedev-and-shaders/`** *(Planejado)*: Física responsiva de plataforma, máquinas de estado tipadas e programação de shaders 2D/2.5D na Godot 4.7.
+6. **`docs/`** *(Ativo)*: Governança técnica contendo decisões arquiteturais (ADRs), matrizes de ameaça STRIDE e relatórios pós-implementação.
+
+### Fluxo de Dependências da Trifecta
+
+```mermaid
+flowchart LR
+    F1["01. Math & Strict TS"] --> F2["02. Data & Crypto"]
+    F2 --> F3["03. UX & Reliability"]
+    F1 --> F4["04. Vision & Edge AI"]
+    F1 --> F5["05. Game Systems & Shaders"]
+    F3 & F4 & F5 --> GOV["docs/ (ADRs, STRIDE & Post-Mortems)"]
+```
+
+### Estrutura de Diretórios
+
+```
+foundations/
+├── docs/
+│   ├── architecture/                 # Registros de decisão arquitetural (ADRs)
+│   └── post-mortems/                 # Métricas aferidas e lições por ciclo
+└── 01-math-and-ts/
+    ├── src/
+    │   ├── vec2.ts                   # Álgebra vetorial 2D imutável e sensores espaciais
+    │   ├── geometry.ts               # Interpolação linear e colisões Circle / AABB
+    │   ├── mat2d.ts                  # Matrizes afins 3x2, composição e inversão
+    │   └── bezier.ts                 # De Casteljau, extremos analíticos e tabela LUT
+    ├── tests/
+    │   └── week01.property.test.ts   # Invariantes algébricas verificadas com fast-check
+    ├── package.json
+    └── tsconfig.json
+```
+
+### Reprodutibilidade Rápida (Quickstart)
+
+Pré-requisito único: runtime Bun (>= 1.3).
 
 ```bash
 cd 01-math-and-ts
 bun install
-bunx tsc --noEmit
-bunx vitest run
+bunx tsc --noEmit && bunx vitest run
+```
+Para filtrar a bateria generativa por etapa durante o desenvolvimento:
+
+```bash
+bunx vitest run -t "Dia 1"
 ```
 
 ---
 
-**Autoria:** Henrique Augusto Gonçalves Fernandes — Engenharia de Computação (IFMG)  
-[GitHub](https://github.com/RxSaturn) • [LinkedIn](https://linkedin.com/in/henrique-fe)
+<div align="center">
+
+Desenvolvido por **Henrique Augusto Gonçalves Fernandes ([@RxSaturn](https://github.com/RxSaturn))** · Engenharia de Computação (IFMG) · Licenciado sob MIT
+
+</div>
