@@ -1,0 +1,27 @@
+# Dependências & Runtimes (TS / Bun / Node)
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Python & CV/AI (Fase 4)
+__pycache__/
+.venv/
+.ruff_cache/
+*.onnx
+*.pt
+*.pth
+
+# Godot 4 (Fase 5)
+.godot/
+export_presets.cfg
+
+# Ambiente, Segredos & Sistema Operacional
+.env
+.env.*
+!.env.example
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.pdf
+*.epub
