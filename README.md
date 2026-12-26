@@ -11,11 +11,16 @@
 [![Author](https://img.shields.io/badge/Author-RxSaturn-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/RxSaturn)
 
 
+
+<br />
+
+![pda-foundations Social Preview](./docs/figures/social_preview.svg)
+
 </div>
 
 ---
 
-## English Executive Summary
+## English Summary
 
 **pda-foundations** is a multi-phase monorepo documenting a complete ground-up reconstruction of core primitives across **Software & Reliability Engineering (Programmer)**, **Systems Architecture, HCI & Game Design (Designer)**, and **Visual Mathematics & Technical Art (Artist)**. Every module is implemented from scratch without opaque abstractions or AI autocomplete, enforced by strict static typing (`noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`), verified via **Property-Based Testing (`fast-check`)**, and closed with empirical post-mortems.
 

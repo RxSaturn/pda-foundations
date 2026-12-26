@@ -1,0 +1,82 @@
+<svg xmlns="http://w3.org" viewBox="0 0 1280 420" width="100%" height="100%">
+  <defs>
+    <radialGradient id="glowP" cx="25%" cy="35%" r="45%">
+      <stop offset="0%" stop-color="#009E73" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#090B0E" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowD" cx="50%" cy="75%" r="45%">
+      <stop offset="0%" stop-color="#D55E00" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#090B0E" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowA" cx="78%" cy="35%" r="45%">
+      <stop offset="0%" stop-color="#56B4E9" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#090B0E" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1A1F29" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Background OLED Anti-Halation -->
+  <rect width="1280" height="420" rx="16" fill="#090B0E"/>
+  <rect width="1280" height="420" rx="16" fill="url(#grid)" opacity="0.65"/>
+  <rect width="1280" height="420" rx="16" fill="url(#glowP)"/>
+  <rect width="1280" height="420" rx="16" fill="url(#glowD)"/>
+  <rect width="1280" height="420" rx="16" fill="url(#glowA)"/>
+  <rect x="1" y="1" width="1278" height="418" rx="15" fill="none" stroke="#222936" stroke-width="2"/>
+
+  
+  <g transform="translate(64, 78)">
+    <rect x="0" y="0" width="236" height="28" rx="6" fill="#121720" stroke="#009E73" stroke-width="1.2"/>
+    <text x="14" y="19" fill="#009E73" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="700">FIRST-PRINCIPLES MONOREPO</text>
+
+    <text x="0" y="82" fill="#F3F6FA" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="52" font-weight="800" letter-spacing="-1">PDA Foundations</text>
+    <text x="0" y="122" fill="#9AA5B4" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="400">Programmer · Designer · Artist — Atomic Engineering Labs</text>
+
+    <!-- De Casteljau Live Vector Illustration -->
+    <g transform="translate(0, 156)">
+      <rect x="0" y="0" width="560" height="118" rx="10" fill="#0E1218" stroke="#1E2633" stroke-width="1.5"/>
+      <path d="M 36 92 L 150 22 L 390 24 L 516 90" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="5 5"/>
+      <path d="M 93 57 L 270 23 L 453 57" fill="none" stroke="#56B4E9" stroke-width="1.2" opacity="0.7"/>
+      <path d="M 181.5 40 L 361.5 40" fill="none" stroke="#E69F00" stroke-width="1.4" opacity="0.85"/>
+      <path d="M 36 92 C 150 22, 390 24, 516 90" fill="none" stroke="#009E73" stroke-width="3.2"/>
+      <circle cx="36" cy="92" r="5" fill="#F3F6FA"/>
+      <circle cx="150" cy="22" r="4.5" fill="#56B4E9"/>
+      <circle cx="390" cy="24" r="4.5" fill="#56B4E9"/>
+      <circle cx="516" cy="90" r="5" fill="#F3F6FA"/>
+      <circle cx="271.5" cy="40" r="6" fill="#E69F00"/>
+      <text x="286" y="44" fill="#E69F00" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700">B(t=0.5) · LUT O(log N)</text>
+      <text x="18" y="108" fill="#64748B" font-family="ui-monospace, Consolas, monospace" font-size="11">Zero Dependencies · Strict TS · Property-Based Invariants (fast-check)</text>
+    </g>
+  </g>
+
+  <!-- Right Trifecta Diagram (Okabe-Ito Palette) -->
+  <g transform="translate(720, 52)">
+    <line x1="145" y1="78" x2="385" y2="78" stroke="#2A3444" stroke-width="2" stroke-dasharray="6 4"/>
+    <line x1="145" y1="78" x2="265" y2="252" stroke="#2A3444" stroke-width="2" stroke-dasharray="6 4"/>
+    <line x1="385" y1="78" x2="265" y2="252" stroke="#2A3444" stroke-width="2" stroke-dasharray="6 4"/>
+
+    <!-- Center Core -->
+    <rect x="200" y="126" width="130" height="46" rx="8" fill="#131922" stroke="#E69F00" stroke-width="1.8"/>
+    <text x="265" y="147" text-anchor="middle" fill="#E69F00" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700">CORE P+D+A</text>
+    <text x="265" y="163" text-anchor="middle" fill="#CBD5E1" font-family="ui-monospace, Consolas, monospace" font-size="10">32-Week Roadmap</text>
+
+    <!-- Node P -->
+    <rect x="35" y="36" width="210" height="80" rx="12" fill="#0E1514" stroke="#009E73" stroke-width="2"/>
+    <text x="55" y="64" fill="#009E73" font-family="ui-monospace, Consolas, monospace" font-size="15" font-weight="800">[P] PROGRAMMER</text>
+    <text x="55" y="85" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">Full-Stack · SQL · QA/SRE</text>
+    <text x="55" y="103" fill="#94A3B8" font-family="ui-monospace, Consolas, monospace" font-size="11">CV/WebGPU · Godot Systems</text>
+
+    <!-- Node A -->
+    <rect x="285" y="36" width="210" height="80" rx="12" fill="#0E141B" stroke="#56B4E9" stroke-width="2"/>
+    <text x="305" y="64" fill="#56B4E9" font-family="ui-monospace, Consolas, monospace" font-size="15" font-weight="800">[A] ARTIST</text>
+    <text x="305" y="85" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">2D/2.5D Shaders · SDFs</text>
+    <text x="305" y="103" fill="#94A3B8" font-family="ui-monospace, Consolas, monospace" font-size="11">Vectors · Form · Audio</text>
+
+    <!-- Node D -->
+    <rect x="160" y="220" width="210" height="80" rx="12" fill="#18110E" stroke="#D55E00" stroke-width="2"/>
+    <text x="180" y="248" fill="#D55E00" font-family="ui-monospace, Consolas, monospace" font-size="15" font-weight="800">[D] DESIGNER</text>
+    <text x="180" y="269" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">UX/A11y · STRIDE · Ed25519</text>
+    <text x="180" y="287" fill="#94A3B8" font-family="ui-monospace, Consolas, monospace" font-size="11">MDA · Game Feel · Tokens</text>
+  </g>
+</svg>
