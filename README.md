@@ -1,6 +1,6 @@
 <div align="center">
 
-# pda-foundations
+# PDA Foundations
 
 **First-Principles Engineering, Systems Design, Computer Vision & Technical Art Labs**
 *Laboratório prático de engenharia de software, arquitetura de sistemas e computação visual construído pela raiz (Trifecta PDA).*
