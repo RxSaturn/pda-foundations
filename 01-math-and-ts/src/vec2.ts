@@ -51,23 +51,44 @@ export function normalize(v: Vec2): Vec2{
 }/* Normalizes in a single Unit(-1,1) using Scaling(vector, 1/magnitude) 
     or 0 if it's less than our limit (EPSILON) */
 
-export function dot(_a: Vec2, _b: Vec2): number{ 
-  return todo();
-}
+export function dot(a: Vec2, b: Vec2): number{ 
+  return a.x*b.x + a.y*b.y;
+}// Multiply both coords and then sum the results
 
-export function cross2D(_a: Vec2, _b: Vec2): number{ 
-  return todo();
-}
+export function cross2D(a: Vec2, b: Vec2): number{ 
+  return a.x*b.y - b.x*a.y;
+}// Cross Multiplication (X with Y) then subtraction of the difference
 
-export function project(_a: Vec2, _onto: Vec2): Vec2{ 
-  return todo();
-}
+export function project(a: Vec2, onto: Vec2): Vec2{ 
+  const disOnto = lengthSq(onto);
+
+  if(disOnto < EPSILON * EPSILON){
+    return vec2(0,0);
+  }else{
+    return scale(onto, dot(a,onto)/disOnto); 
+  };
+}/* Projection of one Vector into another (onto), verifying if it's bigger than 0,
+    if yes, we need to consider it's not normalized, so we get the scale of the projection 
+    on top of the Dot Product() of both Vectors*/
 
 export function isInsideVisionCone(
-  _observerPos: Vec2,
-  _observerForward: Vec2,
-  _targetPos: Vec2,
-  _fovRadians: number
+  observerPos: Vec2,
+  observerForward: Vec2,
+  targetPos: Vec2,
+  fovRadians: number
 ): boolean{
-  return todo();
-}
+
+  if(lengthSq(observerForward) < EPSILON*EPSILON){ //If Vector of Observer is near 0
+    return false;
+  };
+
+  const toTarget = sub(targetPos,observerPos);  //Difference (Vector) of Target to Observer
+  if(lengthSq(toTarget) < EPSILON*EPSILON){     //If distance minimum (OK)  
+    return true;
+  };
+
+  const obFwd = normalize(observerForward);     //Normalized Observer Vector
+  const direction = normalize(toTarget);        //Normalized Target Vector (Difference)
+
+  return (dot(obFwd,direction) + EPSILON >= Math.cos(fovRadians*0.5)); //If inbounds of the FOV (OK)
+};
