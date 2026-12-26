@@ -14,7 +14,7 @@
 
 <br />
 
-![pda-foundations Social Preview](./docs/figures/social_preview.svg)
+![pda-foundations Social Preview](./docs/figures/social_preview.png)
 
 </div>
 
