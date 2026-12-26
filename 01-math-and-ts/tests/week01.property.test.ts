@@ -70,6 +70,10 @@ describe("Dia 2 — Dot, Cross 2D & Cone de Visão", () => {
     expect(V.isInsideVisionCone(pos, fwd, { x: 10, y: 8 }, fov90)).toBe(true);
     expect(V.isInsideVisionCone(pos, fwd, { x: 10, y: 12 }, fov90)).toBe(false);
     expect(V.isInsideVisionCone(pos, fwd, { x: -5, y: 0 }, fov90)).toBe(false);
+    // Observador deslocado da origem em (100, 100) olhando para cima (0, 1):
+    expect(V.isInsideVisionCone({ x: 100, y: 100 }, { x: 0, y: 1 }, { x: 102, y: 110 }, fov90)).toBe(true);
+    expect(V.isInsideVisionCone({ x: 100, y: 100 }, { x: 0, y: 1 }, { x: 110, y: 100 }, fov90)).toBe(false);
+    expect(V.isInsideVisionCone({ x: 10, y: 10 }, { x: 0, y: 0 }, { x: 10, y: 10 }, fov90)).toBe(false);
   });
 });
 
