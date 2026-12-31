@@ -110,6 +110,16 @@ describe("Dia 3 — Interpolação & Colisões Simétricas", () => {
       })
     );
   });
+
+  it("distingue colisão real na aresta vs. falso positivo na diagonal externa da quina (Circle x AABB)", () => {
+    const box: G.AABB = { kind: "aabb", min: { x: 0, y: 0 }, max: { x: 10, y: 10 } };
+    // Quina (10,10) até (13,14) tem distância exata 5 (triângulo 3-4-5):
+    expect(G.intersects({ kind: "circle", center: { x: 13, y: 14 }, radius: 4.9 }, box)).toBe(false);
+    expect(G.intersects({ kind: "circle", center: { x: 13, y: 14 }, radius: 5.1 }, box)).toBe(true);
+    // Círculo exatamente sobre a quina (10,10):
+    expect(G.intersects({ kind: "circle", center: { x: 10, y: 10 }, radius: 0.5 }, box)).toBe(true);
+  });
+
 });
 
 describe("Dia 4 — Matrizes Afins 2D (Inversão & Composição)", () => {
