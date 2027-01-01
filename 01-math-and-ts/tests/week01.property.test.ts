@@ -143,6 +143,13 @@ describe("Dia 4 — Matrizes Afins 2D (Inversão & Composição)", () => {
       )
     );
   });
+  
+  it("rotaciona (1, 0) em +90 graus para (0, 1) e retorna null para matriz singular (escala 0)", () => {
+    const rot90 = M.fromRotation(Math.PI / 2);
+    expect(V.vecApproxEqual(M.applyToPoint(rot90, { x: 1, y: 0 }), { x: 0, y: 1 })).toBe(true);
+    expect(M.invert(M.fromScale(1, 0))).toBeNull();
+  });
+
 });
 
 describe("Dia 5 — Curvas de Bézier Cúbicas & Comprimento de Arco Uniforme", () => {
