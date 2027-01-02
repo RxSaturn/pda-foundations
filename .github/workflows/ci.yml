@@ -1,0 +1,24 @@
+name: PDA Governance & Verification CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Run Invariants & SLO Audit
+        run: bun run audit
+      - name: Install & Verify Active Checkpoint (01-math-and-ts)
+        working-directory: 01-math-and-ts
+        run: |
+          bun install --frozen-lockfile
+          bunx tsc --noEmit
+          bunx vitest run -t "Dia 1|Dia 2|Dia 3|Dia 4"

@@ -1,0 +1,11 @@
+{
+  "name": "pda-foundations-monorepo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "audit": "bun scripts/audit-invariants.ts",
+    "check:01": "cd 01-math-and-ts && bunx tsc --noEmit && bunx vitest run",
+    "verify": "bun run audit && bun run check:01",
+    "dump": "bun scripts/dump-repo.ts"
+  }
+}

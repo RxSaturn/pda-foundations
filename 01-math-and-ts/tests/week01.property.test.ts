@@ -11,7 +11,7 @@ const nonZeroScale = fc.double({ min: 0.05, max: 50, noNaN: true }).chain((s) =>
   fc.boolean().map((neg) => (neg ? -s : s))
 );
 
-describe("Dia 1 — Álgebra de Vec2 & Segurança Numérica", () => {
+describe("Dia 1 - Álgebra de Vec2 & Segurança Numérica", () => {
   it("soma vetorial é comutativa, associativa e possui elemento neutro", async () => {
     await fc.assert(
       fc.property(arbVec2, arbVec2, arbVec2, (a, b, c) => {
@@ -44,7 +44,7 @@ describe("Dia 1 — Álgebra de Vec2 & Segurança Numérica", () => {
   });
 });
 
-describe("Dia 2 — Dot, Cross 2D & Cone de Visão", () => {
+describe("Dia 2 - Dot, Cross 2D & Cone de Visão", () => {
   it("respeita a Desigualdade de Cauchy-Schwarz: |a · b| <= ||a|| * ||b||", async () => {
     await fc.assert(
       fc.property(arbVec2, arbVec2, (a, b) => {
@@ -77,7 +77,7 @@ describe("Dia 2 — Dot, Cross 2D & Cone de Visão", () => {
   });
 });
 
-describe("Dia 3 — Interpolação & Colisões Simétricas", () => {
+describe("Dia 3 - Interpolação & Colisões Simétricas", () => {
   it("invLerp desfaz lerp no intervalo [0, 1]", async () => {
     await fc.assert(
       fc.property(
@@ -122,7 +122,7 @@ describe("Dia 3 — Interpolação & Colisões Simétricas", () => {
 
 });
 
-describe("Dia 4 — Matrizes Afins 2D (Inversão & Composição)", () => {
+describe("Dia 4 - Matrizes Afins 2D (Inversão & Composição)", () => {
   it("invert(M) * M recupera o ponto original para qualquer TRS invertível", async () => {
     await fc.assert(
       fc.property(
@@ -152,7 +152,7 @@ describe("Dia 4 — Matrizes Afins 2D (Inversão & Composição)", () => {
 
 });
 
-describe("Dia 5 — Curvas de Bézier Cúbicas & Comprimento de Arco Uniforme", () => {
+describe("Dia 5 - Curvas de Bézier Cúbicas & Comprimento de Arco Uniforme", () => {
   const arbCurve = fc.record({ p0: arbVec2, p1: arbVec2, p2: arbVec2, p3: arbVec2 });
 
   it("ancora perfeitamente em P0 (t=0) e P3 (t=1) e contida na AABB exata", async () => {
